@@ -1,0 +1,24 @@
+Python + Boto3 cloud file storage on Amazon S3.
+
+What it does
+- s3_manager.py is both an importable module and a CLI: create/list/delete buckets, upload a file or whole folder, list objects, download, extract metadata (HEAD request: size, content type, ETag, storage class, encryption, version), generate presigned URLs, delete objects.
+- demo.py runs the full flow end to end and cleans up.
+
+Setup
+- Created a private bucket and an IAM user (no console access) with a least-privilege custom policy (iam-policy.json) scoped to buckets with my name prefix.
+- Generated an access key for the user and stored it with 'aws configure --profile', so no keys are in the code or repository.
+
+Design and security
+- Boto3 default credential chain (profile / env / IAM role); .env contains no secrets and is git-ignored.
+- Buckets are created with Block Public Access on and versioning enabled.
+- Uploads use SSE-S3 (AES-256) and the correct Content-Type; transfers use HTTPS.
+- Presigned URLs for time-limited sharing instead of public objects.
+- Error handling for missing credentials, AWS ClientErrors (AccessDenied, NoSuchKey, BucketAlreadyExists) and file errors.
+
+Learned
+- S3 architecture: buckets, keys, prefixes, object metadata, versioning.
+- IAM users, access keys, policies and the principle of least privilege.
+- Boto3 client API, paginators, managed transfers (upload_file/download_file).
+- us-east-1 is the one region that must not send a LocationConstraint.
+
+Run: pip install -r requirements.txt, then python demo.py <unique-bucket-name>. Full steps in README.md.

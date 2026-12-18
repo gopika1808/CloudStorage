@@ -1,0 +1,8 @@
+.env
+*.pem
+*.csv
+credentials
+__pycache__/
+.venv/
+downloads/*
+!downloads/.gitkeep
